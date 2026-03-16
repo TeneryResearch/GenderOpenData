@@ -1,0 +1,85 @@
+:root {
+  --bg: #060913;
+  --panel: #0b1020;
+  --border: rgba(255, 255, 255, 0.1);
+  --text: #c5cfdb;
+  --text-strong: #f4f7fb;
+  --muted: #8e9db1;
+  --accent: #ff72cb;
+  --accent-soft: rgba(255, 114, 203, 0.18);
+  --heading:
+    'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', 'URW Palladio L',
+    Georgia, serif;
+  --body:
+    'Avenir Next', Avenir, 'Segoe UI', 'Helvetica Neue', Helvetica, Arial,
+    sans-serif;
+
+  font-family: var(--body);
+  line-height: 1.55;
+  font-weight: 400;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top, rgba(35, 54, 109, 0.35), transparent 30%),
+    linear-gradient(180deg, #09101d 0%, var(--bg) 45%, #05070c 100%);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1,
+h2 {
+  margin: 0;
+  color: var(--text-strong);
+  font-family: var(--heading);
+  font-weight: 600;
+  line-height: 0.98;
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(3rem, 7vw, 5.8rem);
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  letter-spacing: -0.03em;
+}
+
+p {
+  margin: 0;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    max-width: 100%;
+  }
+}

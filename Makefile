@@ -31,7 +31,7 @@ issues-init:
 
 # ckan
 ckan:
-	podman build --platform=linux/amd64 --build-arg CKAN_VERSION=${CKAN_VERSION} -t cwradvocacy/ckan:latest -t cwradvocacy/ckan:${BASE_VERSION} contrib/ckan
+	podman build --platform=linux/amd64 --build-arg CKAN_VERSION=${CKAN_VERSION} -t docker.io/cwradvocacy/ckan:latest -t docker.io/cwradvocacy/ckan:${BASE_VERSION} contrib/ckan
 
 ckan-publish:
 	docker push cwradvocacy/ckan:latest
@@ -39,7 +39,7 @@ ckan-publish:
 
 # db
 db:
-	podman build --platform=linux/amd64 -t cwradvocacy/ckan-db:latest -t cwradvocacy/ckan-db:${BASE_VERSION} contrib/postgresql
+	podman build --platform=linux/amd64 -t docker.io/cwradvocacy/ckan-db:latest -t docker.io/cwradvocacy/ckan-db:${BASE_VERSION} contrib/postgresql
 
 db-publish:
 	docker push cwradvocacy/ckan-db:latest
@@ -47,11 +47,18 @@ db-publish:
 
 # datapusher
 datapusher-build:
-	podman build --platform=linux/amd64 -t cwradvocacy/ckan-datapusher:latest -t cwradvocacy/ckan-datapusher:${BASE_VERSION} contrib/ckan-datapusher
+	podman build --platform=linux/amd64 -t docker.io/cwradvocacy/ckan-datapusher:latest -t docker.io/cwradvocacy/ckan-datapusher:${BASE_VERSION} contrib/ckan-datapusher
 
 datapusher-publish:
 	docker push cwradvocacy/ckan-datapusher:latest
 	docker push cwradvocacy/ckan-datapusher:${BASE_VERSION}
+
+# genderopendata
+genderopendata-build:
+	podman build --platform=linux/amd64 -t docker.io/cwradvocacy/genderopendata:latest -t docker.io/cwradvocacy/genderopendata:${BASE_VERSION} ./
+genderopendata-publish:
+	docker push cwradvocacy/genderopendata:latest
+	docker push cwradvocacy/genderopendata:${BASE_VERSION}
 
 
 # all
@@ -59,12 +66,35 @@ all:
 	make ckan
 	make db
 	make datapusher-build
+	make genderopendata-build
 
 publish:
 	make ckan-publish
 	make db-publish
 	make datapusher-publish
+	make genderopendata-publish
 
 all-publish:
 	make all
 	make publish
+
+
+# node
+landing-install:
+	pnpm --dir contrib/landing install
+
+landing-dev:
+	pnpm --dir contrib/landing dev
+
+landing-build:
+	pnpm --dir contrib/landing build
+
+landing-preview:
+	pnpm --dir contrib/landing preview
+
+landing-deploy:
+	cd contrib/landing && pnpm run deploy
+
+landing-publish:
+	make landing-build
+	make landing-deploy

@@ -1,0 +1,14 @@
+{
+  "projects": {
+    "default": "tenery-da2df"
+  },
+  "targets": {
+    "tenery-da2df": {
+      "hosting": {
+        "landing": [
+          "genderopendata-da2df"
+        ]
+      }
+    }
+  }
+}
